@@ -26,6 +26,13 @@ constexpr uint32_t    kMonitorIntervalMs = 500;
 
 // HID の SET_IDLE 要求(idle 時間 0 = 入力が変わったときだけ報告させる)
 constexpr uint8_t kHidRequestSetIdle = 0x0A;
+
+// 列挙(つながった機器を認識する処理)を全機器で続ける。構成は既定(1)のまま。
+// Arduino core の ESP-IDF は CONFIG_USB_HOST_ENABLE_ENUM_FILTER_CALLBACK が有効で、
+// この関数を渡さない(nullptr)と全機器の列挙が打ち切られる。本体ファームはこの設定が無効
+bool acceptAllDevices(const usb_device_desc_t* /*devDesc*/, uint8_t* /*bConfigurationValue*/) {
+  return true;
+}
 }  // namespace
 
 // ---- 開始と監視 ------------------------------------------------------------
@@ -176,7 +183,7 @@ void PocoGamepad::initializeHostDriver() {
     .skip_phy_setup      = false,
     .root_port_unpowered = false,
     .intr_flags          = ESP_INTR_FLAG_LEVEL1,
-    .enum_filter_cb      = nullptr,
+    .enum_filter_cb      = acceptAllDevices,
   };
   if (usb_host_install(&hostConfig) != ESP_OK) {
     abort();

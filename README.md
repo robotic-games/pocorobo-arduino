@@ -116,7 +116,7 @@ void loop() {
 
 ## USB ゲームパッド
 
-本体の Type-A コネクタにつないだ USB ゲームパッドで操縦できます。対応するのはスタジオと同じ機種（一般的な HID ゲームパッド、Xbox 互換、HORIPAD STEAM）です。
+本体の Type-A コネクタにつないだ USB ゲームパッドで操縦できます。対応するのはスタジオと同じ機種（Flydigi DUNE FOX、8BitDo Ultimate 2C Wireless など）です。無線のゲームパッドは、付属の USB レシーバを Type-A に挿します。
 
 1. `setup()` で `Poco.begin()` の後に `Poco.gamepad.begin()` を呼びます
 2. パソコンを外して電池で動かすと、USB が Type-A に切り替わり、ゲームパッドを待ちます
