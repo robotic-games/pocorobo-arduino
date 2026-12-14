@@ -11,12 +11,12 @@
         {
           "name": "Pocorobo ESP32 Boards",
           "architecture": "esp32",
-          "version": "0.2.0",
+          "version": "0.2.1",
           "category": "Contributed",
-          "url": "https://github.com/robotic-games/pocorobo-arduino/releases/download/v0.2.0/pocorobo-esp32-0.2.0.zip",
-          "archiveFileName": "pocorobo-esp32-0.2.0.zip",
-          "checksum": "SHA-256:9f6b868ab8ac067979a3425a7819ab3084e9d8364edd9ebc8d18fe8c749b8dba",
-          "size": "40153481",
+          "url": "https://github.com/robotic-games/pocorobo-arduino/releases/download/v0.2.1/pocorobo-esp32-0.2.1.zip",
+          "archiveFileName": "pocorobo-esp32-0.2.1.zip",
+          "checksum": "SHA-256:03356c22c81c9e5dad03a785bccfc04921a140e719e91f738b1c9cef0373a4ed",
+          "size": "40153729",
           "boards": [
             {
               "name": "Pocorobo Standard"
